@@ -1,0 +1,15 @@
+Partida de Gasto,Descripción del Ítem,Unidad,Cant.,Costo Unit. (S/),Total (S/),RNR ProInnóvate (S/),Aporte Monetario Empresa (S/),Aporte No Monetario (S/)
+Honorarios,Coordinador General (Carlos Mamani - Planilla),Mes,6,3000.00,18000.00,0.00,0.00,18000.00
+Honorarios,Coordinadora Admin. (Valeria Flores - Planilla),Mes,6,2500.00,15000.00,0.00,0.00,15000.00
+Honorarios,Líder Técnico Mobile & Edge AI (RRHH Adicional),Mes,6,6500.00,39000.00,39000.00,0.00,0.00
+Honorarios,Especialista Visión Computacional (RRHH Adicional),Mes,5,6000.00,30000.00,30000.00,0.00,0.00
+Honorarios,Ing. Procesos de Calzado (RRHH Adicional),Mes,4,3500.00,14000.00,14000.00,0.00,0.00
+Equipos,Tablets Industriales + Soportes Ópticos (Incluye IGV),Equipo,4,4500.00,18000.00,18000.00,0.00,0.00
+Equipos,Máquina Troqueladora Hidráulica Usada de Prueba,Máquina,1,38000.00,38000.00,38000.00,0.00,0.00
+Consultorías,Consultoría en Algoritmos de Nestificación 2D,Servicio,1,15000.00,15000.00,12711.86,2288.14,0.00
+Consultorías,Consultoría de Validación en 8 Talleres Piloto,Servicio,1,12000.00,12000.00,10169.49,1830.51,0.00
+Serv. Terceros,Campaña de Publicidad en Facebook Ads y TikTok,Campaña,1,10000.00,10000.00,10000.00,0.00,0.00
+Serv. Terceros,Infraestructura Cloud GPU Training y APIs,Mes,6,2500.00,15000.00,12711.86,2288.14,0.00
+Materiales,Planchas de cuero vacuno y suelas para pruebas piloto,Lote,1,13000.00,13000.00,10406.79,2593.21,0.00
+TOTALES,,,,237000.00,195000.00,9000.00,33000.00
+

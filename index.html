@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Centro de Calificación de Proyectos</title>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
+  </head>
+  <body class="bg-ink-base" style="background-color: #0b0d12; color: #f4f4f5;">
+    <div id="debug-error-banner" style="display:none; position:fixed; top:0; left:0; right:0; z-index:999999; background:#7f1d1d; color:#fecaca; padding:16px; font-family:monospace; font-size:13px; border-bottom:2px solid #ef4444; white-space:pre-wrap;"></div>
+    <script>
+      window.addEventListener('error', function(e) {
+        var el = document.getElementById('debug-error-banner');
+        if (el) {
+          el.style.display = 'block';
+          el.innerText = '❌ Error detectado en el navegador:\n' + (e.message || e.error) + '\nArchivo: ' + e.filename + ':' + e.lineno;
+        }
+      });
+      window.addEventListener('unhandledrejection', function(e) {
+        var el = document.getElementById('debug-error-banner');
+        if (el) {
+          el.style.display = 'block';
+          el.innerText = '❌ Promesa rechazada no manejada:\n' + (e.reason && (e.reason.stack || e.reason.message) || e.reason);
+        }
+      });
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

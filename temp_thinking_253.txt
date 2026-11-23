@@ -1,0 +1,6 @@
+Analyzing the provided documents, it appears the user is interested in financial and technical details related to a company named Calzasur. The documents include a financial structure, technical specifications (React Native, TFLite), and financial reports. This suggests a potential need to understand the company's financial health, project details, or technical capabilities.
+
+
+The refactoring focuses on integrating on-chain logic and enhancing user interface elements within an existing system, specifically involving single tickets, dynamic soulbound tokens, and governance modals. The core changes involve removing cosmetic narrative and integrating ticket logic to include a RUC binding, a project, and inference token limits. A simulated unauthorized ingestion feature will be added for abuse prevention.
+
+

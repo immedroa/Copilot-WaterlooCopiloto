@@ -1,0 +1,3 @@
+Reading the two PDFs to extract explicit details is the next step. Initial check involves determining if the Python environment includes necessary PDF processing libraries. This will enable proper content verification.
+
+
