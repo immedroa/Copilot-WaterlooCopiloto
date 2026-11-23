@@ -230,6 +230,15 @@ export default function CustomerJourneyWizard({
                 <span>Iniciar sesión con Google</span>
               </button>
 
+              {/* Badge On-Chain Soroban Testnet: Slot-Locking de Exclusividad */}
+              <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-2.5 flex items-center justify-between text-xs font-mono">
+                <div className="flex items-center gap-2 text-emerald-300">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="font-semibold">dSBT #042 · Slot Bloqueado en Soroban</span>
+                </div>
+                <span className="text-[10px] text-zinc-400 font-sans">RUC 20609841237</span>
+              </div>
+
               {/* Botón Acceso Rápido con Clave / Invitación */}
               <button
                 type="button"

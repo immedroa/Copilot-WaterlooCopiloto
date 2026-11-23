@@ -7,6 +7,7 @@ import {
   Copy,
   ExternalLink,
   Info,
+  KeyRound,
   Lock,
   ShieldCheck,
   Ticket,
@@ -14,7 +15,10 @@ import {
   Zap,
 } from 'lucide-react';
 import {
+  EVALUATOR_WALLET_PUBLIC_KEY,
   getStellarExpertContractUrl,
+  getStellarExpertTxUrl,
+  RELAYER_PUBLIC_KEY,
   SOROBAN_CONTRACT_ID,
   SOROBAN_RPC_URL,
   type ApplicationPass,
@@ -88,11 +92,18 @@ export default function PassGovernanceModal({
 }: PassGovernanceModalProps) {
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<'estado' | 'eventos' | 'contrato'>('estado');
+  const [freighterVerified, setFreighterVerified] = useState(false);
 
   const copyToClipboard = (text: string, field: string) => {
     navigator.clipboard.writeText(text);
     setCopiedField(field);
     setTimeout(() => setCopiedField(null), 2000);
+  };
+
+  const handleVerifyWithFreighter = () => {
+    navigator.clipboard.writeText(EVALUATOR_WALLET_PUBLIC_KEY);
+    setFreighterVerified(true);
+    setTimeout(() => setFreighterVerified(false), 3000);
   };
 
   const isCompleted = pass.status === 'COMPLETED';
@@ -329,6 +340,58 @@ export default function PassGovernanceModal({
               <div className="flex justify-between text-zinc-500 pt-1">
                 <span>Vigencia del Pase:</span>
                 <span className="text-zinc-300">{pass.expiresAt}</span>
+              </div>
+            </div>
+
+            {/* Capa de Patrocinio Fee-Payer y Wallet del Evaluador / Freighter */}
+            <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/20 p-3.5 text-xs font-mono space-y-2">
+              <div className="flex items-center justify-between text-cyan-300 font-semibold border-b border-cyan-500/30 pb-1.5">
+                <span className="flex items-center gap-1.5">
+                  <ShieldCheck className="h-4 w-4 text-cyan-400" />
+                  Capa de Patrocinio (Fee-Payer Relayer) &amp; Wallet Evaluador
+                </span>
+                <span className="text-[10px] bg-cyan-500/20 px-1.5 py-0.5 rounded text-cyan-200">
+                  Stellar Testnet
+                </span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]">
+                <span className="text-zinc-400">Cuenta Relayer (Patrocina Gas):</span>
+                <span className="text-zinc-200 truncate max-w-[280px]" title={RELAYER_PUBLIC_KEY}>
+                  {RELAYER_PUBLIC_KEY}
+                </span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]">
+                <span className="text-zinc-400">Wallet del Evaluador / Jurado:</span>
+                <span className="text-amber-300 truncate max-w-[280px]" title={EVALUATOR_WALLET_PUBLIC_KEY}>
+                  {EVALUATOR_WALLET_PUBLIC_KEY}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between pt-1">
+                <button
+                  type="button"
+                  onClick={handleVerifyWithFreighter}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/50 bg-cyan-500/20 px-2.5 py-1 text-[11px] font-bold text-cyan-200 hover:bg-cyan-500/30 transition-all cursor-pointer"
+                >
+                  <KeyRound className="h-3.5 w-3.5 text-cyan-300" />
+                  <span>
+                    {freighterVerified
+                      ? '✓ Wallet Copiada para Freighter'
+                      : 'Verificar con Freighter (GBS7...GP3R)'}
+                  </span>
+                </button>
+
+                <a
+                  href={`https://stellar.expert/explorer/testnet/account/${EVALUATOR_WALLET_PUBLIC_KEY}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[10px] text-cyan-300 hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Ver Wallet en Explorer</span>
+                  <ExternalLink className="h-2.5 w-2.5" />
+                </a>
               </div>
             </div>
           </>

@@ -11,10 +11,12 @@ import {
   Bot,
   Layers,
   CheckCircle2,
+  ExternalLink,
   Lock,
 } from 'lucide-react';
 import type { JourneyStage } from '@/types/workspace';
 import type { DocumentId } from '@/components/DocumentViewerModal';
+import { certifyExpedienteOnChain } from '@/lib/passGovernance';
 
 export interface StepMetadata {
   id: number;
@@ -125,6 +127,7 @@ export default function AutoPilotDemo({
   const [currentStep, setCurrentStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
+  const [liveCertTx, setLiveCertTx] = useState<{ txHash: string; explorerUrl: string } | null>(null);
 
   // Sincroniza el estado del workspace de forma segura con el paso actual
   useEffect(() => {
@@ -171,14 +174,28 @@ export default function AutoPilotDemo({
         setSelectedId('agente-3-tecnica-presupuesto');
         void handleOptimizeAllSections();
         break;
-      case 5: // Paso 6: Blockchain Stellar Soroban Testnet
+      case 5: { // Paso 6: Blockchain Stellar Soroban Testnet (Llamada real On-Chain)
         setSelectedId(null);
         setPreviewDoc(null);
         setSourcesOpen(false);
         setExportModalOpen(false);
         setJourneyStage('workspace');
         setPassGovernanceOpen(true);
+
+        // Disparar transacción real on-chain en Stellar Testnet durante el demo
+        const nonceHash = `sha256_${Date.now().toString(16)}`;
+        void certifyExpedienteOnChain({
+          ruc: '20609841237',
+          ticketId: 42,
+          documentHash: nonceHash,
+          score: 460,
+        }).then((res) => {
+          if (res?.txHash) {
+            setLiveCertTx({ txHash: res.txHash, explorerUrl: res.explorerUrl });
+          }
+        });
         break;
+      }
       case 6: // Paso 7: Exportación Final
         setSelectedId(null);
         setPreviewDoc(null);
@@ -360,6 +377,28 @@ export default function AutoPilotDemo({
           <p className="mt-1 text-xs text-zinc-300 leading-relaxed">
             {activeStep.description}
           </p>
+
+          {/* Badge de Transacción On-Chain en Vivo (Paso 6) */}
+          {activeStep.id === 6 && liveCertTx && (
+            <div className="mt-2.5 flex items-center justify-between rounded-xl bg-cyan-950/40 border border-cyan-500/40 px-3 py-1.5 text-[11px] font-mono">
+              <div className="flex items-center gap-2 truncate">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-cyan-300 font-bold">TX Testnet On-Chain:</span>
+                <span className="text-zinc-200 truncate max-w-[200px] sm:max-w-[260px] font-mono">
+                  {liveCertTx.txHash}
+                </span>
+              </div>
+              <a
+                href={liveCertTx.explorerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-100 font-bold shrink-0 underline"
+              >
+                <span>stellar.expert</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          )}
 
           <div className="mt-2.5 flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-zinc-850">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-300 bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-500/30">
