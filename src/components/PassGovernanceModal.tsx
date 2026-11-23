@@ -157,7 +157,7 @@ export default function PassGovernanceModal({
               Licencia y Certificado de Respaldo de Expediente
             </h2>
             <p className="text-xs text-zinc-400">
-              Waterloo Ventures · Respaldo Criptográfico de Integridad para Calzasur S.A.C.
+              Copiloto Waterloo · Respaldo Criptográfico de Integridad para Calzasur S.A.C.
             </p>
           </div>
         </div>

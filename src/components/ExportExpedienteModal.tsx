@@ -115,7 +115,7 @@ export default function ExportExpedienteModal({
           <div className="flex items-center justify-between text-zinc-400 border-b border-ink-border/60 pb-2">
             <span>Certificado de Respaldo:</span>
             <span className="text-emerald-400 font-bold">
-              Auditoría Concluida y Aprobada por Waterloo Ventures
+              Auditoría Concluida y Aprobada por Copiloto Waterloo
             </span>
           </div>
           <div className="flex items-center justify-between text-zinc-400 border-b border-ink-border/60 pb-2">

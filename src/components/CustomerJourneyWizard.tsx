@@ -120,7 +120,7 @@ export default function CustomerJourneyWizard({
                 <Sparkles className="h-4 w-4" />
               </div>
               <span className="font-semibold text-zinc-200 tracking-tight text-sm">
-                waterloo<span className="text-amber-400 font-normal">ventures</span>
+                copiloto<span className="text-amber-400 font-bold">waterloo</span>
               </span>
             </div>
 
@@ -148,7 +148,7 @@ export default function CustomerJourneyWizard({
 
               {/* Títulos limpios de bienvenida */}
               <h1 className="text-2xl font-bold text-white tracking-tight">
-                Bienvenido a Waterloo
+                Bienvenido a Copiloto Waterloo
               </h1>
               <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
                 Herramienta de IA para PyMEs. Prepara tu proyecto para levantar capital no reembolsable (hasta S/ 195,000) en el concurso de innovación.
@@ -254,7 +254,7 @@ export default function CustomerJourneyWizard({
 
           {/* Footer sutil */}
           <footer className="text-center py-6 text-[11px] text-zinc-600">
-            Waterloo Ventures · Herramienta inteligente para postulaciones a concursos &amp; fondos de innovación
+            Copiloto Waterloo · Herramienta inteligente para postulaciones a concursos &amp; fondos de innovación
           </footer>
         </div>
       )}

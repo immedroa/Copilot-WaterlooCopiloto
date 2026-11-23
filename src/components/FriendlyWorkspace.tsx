@@ -127,11 +127,11 @@ export default function FriendlyWorkspace({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-white text-sm sm:text-base">
-                  SuelaTech IA
+                  Copiloto Waterloo
                 </span>
                 <span className="text-zinc-500 text-xs hidden sm:inline">·</span>
-                <span className="text-xs text-zinc-400 font-medium hidden sm:inline">
-                  Calzasur S.A.C.
+                <span className="text-xs text-amber-400/90 font-medium hidden sm:inline">
+                  SuelaTech IA (Calzasur S.A.C.)
                 </span>
               </div>
               <p className="text-[11px] text-zinc-500">

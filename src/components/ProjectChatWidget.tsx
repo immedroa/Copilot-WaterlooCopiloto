@@ -137,7 +137,7 @@ export default function ProjectChatWidget({
     {
       id: 'welcome',
       sender: 'copilot',
-      text: '¡Hola! Soy tu Asesor Virtual para la postulación de SuelaTech IA (Calzasur S.A.C.). Estoy aquí para ayudarte a revisar tu expediente, subsanar observaciones del concurso y asegurar que cumplas todos los requisitos para ganar los S/ 195,000. ¿Qué te gustaría consultar hoy?',
+      text: '¡Hola! Soy Copiloto Waterloo, tu asesor inteligente para la postulación de SuelaTech IA (Calzasur S.A.C.). Estoy aquí para ayudarte a revisar tu expediente, subsanar observaciones del concurso y asegurar que cumplas todos los requisitos para ganar los S/ 195,000. ¿Qué te gustaría consultar hoy?',
       timestamp: 'Ahora',
     },
   ]);
@@ -355,7 +355,7 @@ export default function ProjectChatWidget({
           </div>
           <div className="min-w-0">
             <h4 className="text-xs font-bold text-zinc-100 truncate flex items-center gap-1.5">
-              <span>Asesor de Postulación del Concurso</span>
+              <span>Copiloto Waterloo · Asesor IA</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[9px] font-medium text-emerald-300 border border-emerald-500/30">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 En línea
