@@ -413,7 +413,7 @@ export default function SourcesDrawer({
 
                   {isCsv && (
                     <a
-                      href="/docs/Presupuesto_SuelaTech_IA.csv"
+                      href={`${import.meta.env.BASE_URL}docs/Presupuesto_SuelaTech_IA.csv`}
                       download="Presupuesto_SuelaTech_IA.csv"
                       className="flex items-center gap-1 rounded-lg bg-ink-raised border border-ink-border p-1.5 text-xs text-zinc-400 hover:text-zinc-200 transition-colors"
                       title="Descargar archivo CSV"

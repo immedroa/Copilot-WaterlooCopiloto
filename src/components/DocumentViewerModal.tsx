@@ -56,7 +56,7 @@ const DOCS_CONFIG: Record<
     title: 'Presupuesto Detallado (CSV Interactivo)',
     tabLabel: 'Presupuesto Detallado (CSV)',
     filename: 'Presupuesto_SuelaTech_IA.csv',
-    url: '/docs/Presupuesto_SuelaTech_IA.csv',
+    url: `${import.meta.env.BASE_URL}docs/Presupuesto_SuelaTech_IA.csv`,
     description: 'Estructura financiera con 12 partidas y auditoría Anexo 3 en tiempo real.',
     type: 'csv',
   },
@@ -64,7 +64,7 @@ const DOCS_CONFIG: Record<
     title: 'Expediente Técnico del Proyecto',
     tabLabel: 'Expediente Técnico (PDF)',
     filename: 'Expediente_Tecnico_SuelaTech_IA.pdf',
-    url: '/docs/Expediente_Tecnico_SuelaTech_IA.pdf',
+    url: `${import.meta.env.BASE_URL}docs/Expediente_Tecnico_SuelaTech_IA.pdf`,
     description: 'Memoria técnica, arquitectura React Native + TFLite y mapa de procesos.',
     type: 'pdf',
   },
@@ -72,7 +72,7 @@ const DOCS_CONFIG: Record<
     title: 'Ficha RUC y Declaración SUNAT 2025',
     tabLabel: 'Ficha RUC SUNAT (PDF)',
     filename: 'Ficha_RUC_20609841237_Calzasur.pdf',
-    url: '/docs/Ficha_RUC_20609841237_Calzasur.pdf',
+    url: `${import.meta.env.BASE_URL}docs/Ficha_RUC_20609841237_Calzasur.pdf`,
     description: 'Reporte SUNAT y declaración anual de renta 2025 (ventas S/ 642,800).',
     type: 'pdf',
   },
@@ -100,7 +100,7 @@ export default function DocumentViewerModal({
   useEffect(() => {
     if (activeDoc === 'presupuesto' && initialCsvData.length === 0) {
       setCsvLoading(true);
-      fetch('/docs/Presupuesto_SuelaTech_IA.csv')
+      fetch(`${import.meta.env.BASE_URL}docs/Presupuesto_SuelaTech_IA.csv`)
         .then((res) => res.text())
         .then((text) => {
           const lines = text.trim().split('\n');

@@ -154,7 +154,7 @@ export default function ExportExpedienteModal({
           </button>
 
           <a
-            href="/docs/Presupuesto_SuelaTech_IA.csv"
+            href={`${import.meta.env.BASE_URL}docs/Presupuesto_SuelaTech_IA.csv`}
             download="Presupuesto_SuelaTech_IA_Cuadrado.csv"
             className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
           >
