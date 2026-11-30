@@ -8,23 +8,16 @@ import {
   ChevronRight,
   Clock,
   Download,
-  Eye,
   FileSpreadsheet,
   FileText,
   FolderOpen,
-  HelpCircle,
   Lightbulb,
-  Lock,
   RotateCcw,
-  ShieldAlert,
   ShieldCheck,
   Sparkles,
   TrendingUp,
-  X,
-  Zap,
 } from 'lucide-react';
 import type { DocumentId } from '@/components/DocumentViewerModal';
-import { evaluateSectionLive } from '@/lib/liveEvaluator';
 import type { ApplicationPass } from '@/lib/passGovernance';
 import type { Section, Source } from '@/types/workspace';
 
@@ -101,7 +94,6 @@ export default function FriendlyWorkspace({
   onBackToJourney,
 }: FriendlyWorkspaceProps) {
   const [optimizing, setOptimizing] = useState(false);
-  const [showBlockchainPill, setShowBlockchainPill] = useState(false);
 
   // Conteo simple de estado para el emprendedor
   const readyCount = sections.filter((s) => s.score >= 4.0).length;

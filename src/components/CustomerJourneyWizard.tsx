@@ -2,29 +2,17 @@ import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Building2,
   CheckCircle2,
-  Coins,
   Cpu,
   Eye,
-  FileCheck2,
   FileSpreadsheet,
   FileText,
   FolderCheck,
-  Globe,
   KeyRound,
-  Landmark,
   Loader2,
-  Lock,
-  Mail,
-  MapPin,
-  ShieldCheck,
   Sparkles,
-  Ticket,
-  TrendingUp,
   UserCheck,
-  Zap,
 } from 'lucide-react';
 import type { DocumentId } from '@/components/DocumentViewerModal';
 import type { ApplicationPass } from '@/lib/passGovernance';
@@ -41,7 +29,7 @@ interface CustomerJourneyWizardProps {
 
 export default function CustomerJourneyWizard({
   currentStage,
-  pass,
+  pass: _pass,
   onSelectStage,
   onPreviewDoc,
   onCompleteOnboarding,
@@ -65,13 +53,13 @@ export default function CustomerJourneyWizard({
   const [address, setAddress] = useState(
     'Av. Argentina 1420, Zona Industrial Mariano Melgar, Arequipa',
   );
-  const [yearsActive, setYearsActive] = useState(
+  const [yearsActive] = useState(
     '4 años de operación continua (Inscripción SUNAT: 2022)',
   );
   const [annualSales, setAnnualSales] = useState(
     'S/ 642,800 PEN (120.1 UIT — Pyme Manufacturera Elegible)',
   );
-  const [associatedEntity, setAssociatedEntity] = useState(
+  const [associatedEntity] = useState(
     'Universidad Católica de Santa María (UCSM) + CITEccal Arequipa',
   );
 
@@ -84,9 +72,13 @@ export default function CustomerJourneyWizard({
   const [trlJump, setTrlJump] = useState(
     'TRL 4 actual (MobileNetV3+UNet 91.4% mAP@50 en laboratorio) ➔ Meta TRL 6 (Piloto en 8 talleres)',
   );
-  const [coreProblem, setCoreProblem] = useState(
+  const [coreProblem] = useState(
     '21.4% de merma de cuero crupón por tizado manual y 8.7% de rechazo por fallas de simetría en talleres de Arequipa.',
   );
+  void _pass;
+  void yearsActive;
+  void associatedEntity;
+  void coreProblem;
   const [budgetSummary, setBudgetSummary] = useState(
     'Costo Total: S/ 260,000 | Subsidio RNR (75%): S/ 195,000 | Contrapartida Calzasur (25%): S/ 65,000',
   );

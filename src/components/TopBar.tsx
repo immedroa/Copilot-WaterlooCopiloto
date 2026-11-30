@@ -32,7 +32,7 @@ export default function TopBar({
   onOpenRoadmap,
   onResetDemo,
 }: TopBarProps) {
-  const isCompleted = pass.status === 'COMPLETED';
+  void pass;
 
   return (
     <header className="sticky top-0 z-30 border-b border-ink-border bg-ink-base/95 backdrop-blur-md">

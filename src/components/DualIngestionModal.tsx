@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  ArrowRight,
   BookOpen,
   CheckCircle2,
   Cpu,
@@ -10,10 +9,7 @@ import {
   Loader2,
   Lock,
   Play,
-  RotateCcw,
-  ShieldCheck,
   Sparkles,
-  Ticket,
   X,
 } from 'lucide-react';
 import type { ApplicationPass } from '@/lib/passGovernance';
@@ -60,11 +56,12 @@ const PIPELINE_STEPS = [
 
 export default function DualIngestionModal({
   pass,
-  globalScore,
+  globalScore: _globalScore,
   onClose,
   onResetToInitial,
   onOptimizeAllSections,
 }: DualIngestionModalProps) {
+  void _globalScore;
   const [simulating, setSimulating] = useState(false);
   const [activeStepIdx, setActiveStepIdx] = useState<number>(5);
   const [optimizingAll, setOptimizingAll] = useState(false);

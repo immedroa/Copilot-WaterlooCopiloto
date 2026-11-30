@@ -1,4 +1,4 @@
-import { Calendar, CheckCircle2, Clock, FileText, Landmark, ShieldCheck, X } from 'lucide-react';
+import { Calendar, CheckCircle2, Clock, Landmark, ShieldCheck, X } from 'lucide-react';
 
 interface RoadmapModalProps {
   onClose: () => void;

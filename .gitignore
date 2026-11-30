@@ -21,3 +21,4 @@ dist-ssr
 *.sln
 *.sw?
 .env
+contracts/application_pass_sbt/target/

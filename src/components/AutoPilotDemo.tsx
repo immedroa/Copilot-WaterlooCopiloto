@@ -14,7 +14,7 @@ import {
   ExternalLink,
   Lock,
 } from 'lucide-react';
-import type { JourneyStage } from '@/types/workspace';
+import type { JourneyStage } from '@/components/CustomerJourneyWizard';
 import type { DocumentId } from '@/components/DocumentViewerModal';
 import { certifyExpedienteOnChain } from '@/lib/passGovernance';
 

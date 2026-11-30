@@ -16,12 +16,13 @@ import {
 } from 'lucide-react';
 import {
   EVALUATOR_WALLET_PUBLIC_KEY,
+  fetchOnChainPass,
   getStellarExpertContractUrl,
-  getStellarExpertTxUrl,
   RELAYER_PUBLIC_KEY,
   SOROBAN_CONTRACT_ID,
   SOROBAN_RPC_URL,
   type ApplicationPass,
+  type OnChainPassQueryResult,
 } from '@/lib/passGovernance';
 
 interface PassGovernanceModalProps {
@@ -93,6 +94,8 @@ export default function PassGovernanceModal({
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<'estado' | 'eventos' | 'contrato'>('estado');
   const [freighterVerified, setFreighterVerified] = useState(false);
+  const [rpcChecking, setRpcChecking] = useState(false);
+  const [onChainResult, setOnChainResult] = useState<OnChainPassQueryResult | null>(null);
 
   const copyToClipboard = (text: string, field: string) => {
     navigator.clipboard.writeText(text);
@@ -100,10 +103,17 @@ export default function PassGovernanceModal({
     setTimeout(() => setCopiedField(null), 2000);
   };
 
-  const handleVerifyWithFreighter = () => {
-    navigator.clipboard.writeText(EVALUATOR_WALLET_PUBLIC_KEY);
-    setFreighterVerified(true);
-    setTimeout(() => setFreighterVerified(false), 3000);
+  const handleVerifyWithFreighter = async () => {
+    setRpcChecking(true);
+    try {
+      const result = await fetchOnChainPass(pass.tokenId);
+      setOnChainResult(result);
+      navigator.clipboard.writeText(EVALUATOR_WALLET_PUBLIC_KEY).catch(() => undefined);
+      setFreighterVerified(true);
+      setTimeout(() => setFreighterVerified(false), 3000);
+    } finally {
+      setRpcChecking(false);
+    }
   };
 
   const isCompleted = pass.status === 'COMPLETED';
@@ -373,13 +383,16 @@ export default function PassGovernanceModal({
                 <button
                   type="button"
                   onClick={handleVerifyWithFreighter}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/50 bg-cyan-500/20 px-2.5 py-1 text-[11px] font-bold text-cyan-200 hover:bg-cyan-500/30 transition-all cursor-pointer"
+                  disabled={rpcChecking}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/50 bg-cyan-500/20 px-2.5 py-1 text-[11px] font-bold text-cyan-200 hover:bg-cyan-500/30 disabled:opacity-60 transition-all cursor-pointer"
                 >
                   <KeyRound className="h-3.5 w-3.5 text-cyan-300" />
                   <span>
-                    {freighterVerified
-                      ? '✓ Wallet Copiada para Freighter'
-                      : 'Verificar con Freighter (GBS7...GP3R)'}
+                    {rpcChecking
+                      ? 'Consultando Soroban Testnet...'
+                      : freighterVerified
+                      ? '✓ Soroban RPC Consultado + Wallet Copiada'
+                      : 'Consultar Soroban RPC en Vivo'}
                   </span>
                 </button>
 
@@ -393,6 +406,23 @@ export default function PassGovernanceModal({
                   <ExternalLink className="h-2.5 w-2.5" />
                 </a>
               </div>
+
+              {onChainResult && (
+                <div className="mt-2 rounded-lg border border-cyan-500/30 bg-cyan-950/30 px-2.5 py-2 text-[10px] font-mono text-cyan-200">
+                  {onChainResult.connected ? (
+                    <span>
+                      RPC Testnet OK · Ledger #{onChainResult.latestLedger ?? '—'} ·{' '}
+                      {onChainResult.found
+                        ? 'dSBT encontrado en storage'
+                        : 'Contrato verificado (sin estado acuñado para este token_id)'}
+                    </span>
+                  ) : (
+                    <span className="text-red-300">
+                      Error RPC: {onChainResult.error || 'No se pudo conectar a Soroban Testnet'}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           </>
         )}

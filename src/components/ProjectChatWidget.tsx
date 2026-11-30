@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Bot,
-  FileSpreadsheet,
   HelpCircle,
   Maximize2,
   Minimize2,
   Send,
-  Sparkles,
-  Ticket,
   User,
   Zap,
   X,

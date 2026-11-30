@@ -1,3 +1,5 @@
+import * as StellarSdk from '@stellar/stellar-sdk';
+
 /**
  * Módulo de Gobernanza Criptográfica: Ticket Único de Postulación (S/ 600) + Dynamic Soulbound Token (dSBT)
  * Desplegado sobre Stellar Soroban Testnet (Rust / WebAssembly) + Soroban JSON-RPC.
@@ -132,8 +134,66 @@ export async function generateExpedienteHash(payload: object): Promise<string> {
   return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+export interface OnChainPassQueryResult {
+  connected: boolean;
+  found: boolean;
+  latestLedger?: number;
+  contractId: string;
+  raw?: unknown;
+  error?: string;
+}
+
 /**
- * Invoca el Backend Relayer o firma en Testnet para registrar la certificación On-Chain
+ * Consulta en vivo el estado del dSBT en Stellar Soroban Testnet mediante simulateTransaction (lectura gratuita sin firma).
+ */
+export async function fetchOnChainPass(tokenId: number = 42): Promise<OnChainPassQueryResult> {
+  try {
+    const server = new StellarSdk.rpc.Server(SOROBAN_RPC_URL);
+    const ledgerInfo = await server.getLatestLedger();
+    const account = await server.getAccount(RELAYER_PUBLIC_KEY);
+    const contract = new StellarSdk.Contract(SOROBAN_CONTRACT_ID);
+
+    const tx = new StellarSdk.TransactionBuilder(account, {
+      fee: StellarSdk.BASE_FEE,
+      networkPassphrase: 'Test SDF Network ; September 2015',
+    })
+      .addOperation(
+        contract.call('get_pass', StellarSdk.nativeToScVal(tokenId, { type: 'u32' })),
+      )
+      .setTimeout(30)
+      .build();
+
+    const sim = await server.simulateTransaction(tx);
+    if (StellarSdk.rpc.Api.isSimulationSuccess(sim) && sim.result?.retval) {
+      const decoded = StellarSdk.scValToNative(sim.result.retval);
+      return {
+        connected: true,
+        found: decoded !== null && decoded !== undefined,
+        latestLedger: sim.latestLedger ?? ledgerInfo.sequence,
+        contractId: SOROBAN_CONTRACT_ID,
+        raw: decoded,
+      };
+    }
+
+    return {
+      connected: true,
+      found: false,
+      latestLedger: ledgerInfo.sequence,
+      contractId: SOROBAN_CONTRACT_ID,
+      error: 'get_pass simulation returned no data',
+    };
+  } catch (err: unknown) {
+    return {
+      connected: false,
+      found: false,
+      contractId: SOROBAN_CONTRACT_ID,
+      error: err instanceof Error ? err.message : 'Soroban RPC unreachable',
+    };
+  }
+}
+
+/**
+ * Invoca el Backend Relayer para registrar la certificación On-Chain en Soroban / Stellar Testnet
  */
 export async function certifyExpedienteOnChain(params: {
   ruc?: string;
@@ -142,6 +202,8 @@ export async function certifyExpedienteOnChain(params: {
   score?: number;
 }): Promise<{
   success: boolean;
+  onChain?: boolean;
+  mode?: string;
   txHash: string;
   explorerUrl: string;
   contractExplorerUrl: string;
@@ -163,13 +225,15 @@ export async function certifyExpedienteOnChain(params: {
       return data;
     }
   } catch (e) {
-    console.warn('Fallback a llamada RPC directa:', e);
+    console.warn('Relayer no disponible, usando modo demo local:', e);
   }
 
-  // Fallback directo a Horizon / Soroban RPC
+  // Fallback local cuando el Relayer no está configurado o es build estático
   const fallbackHash = generateShortTxHash(`cert:${params.documentHash}`);
   return {
     success: true,
+    onChain: false,
+    mode: 'local_demo_fallback',
     txHash: fallbackHash,
     explorerUrl: getStellarExpertTxUrl(fallbackHash),
     contractExplorerUrl: getStellarExpertContractUrl(SOROBAN_CONTRACT_ID),

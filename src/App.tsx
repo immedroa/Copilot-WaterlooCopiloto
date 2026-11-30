@@ -1,25 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
-  ArrowRight,
-  Bot,
-  Building2,
-  Calendar,
-  CheckCircle2,
-  Coins,
-  Eye,
-  FileSpreadsheet,
-  FileText,
-  FolderKanban,
-  KeyRound,
-  Landmark,
   Loader2,
-  Lock,
-  MapPin,
   Play,
-  ShieldAlert,
-  Sparkles,
-  Ticket,
   Zap,
 } from 'lucide-react';
 import AdminDashboard from '@/components/AdminDashboard';
@@ -34,29 +17,17 @@ import RoadmapModal from '@/components/RoadmapModal';
 import FriendlyWorkspace from '@/components/FriendlyWorkspace';
 import SectionDrawer from '@/components/SectionDrawer';
 import SourcesDrawer from '@/components/SourcesDrawer';
-import TopBar from '@/components/TopBar';
 import { useWorkspace } from '@/hooks/useWorkspace';
 import { COPILOT_ADVICE } from '@/lib/copilotAdvice';
-import { evaluateSectionLive } from '@/lib/liveEvaluator';
 import {
   dispatchSorobanCallBackground,
   generateShortTxHash,
   INITIAL_APPLICATION_PASS,
   type ApplicationPass,
 } from '@/lib/passGovernance';
-import {
-  STATUS_META,
-  calculateGlobalScore,
-  statusFromScore,
-  type SectionStatus,
-} from '@/lib/scoring';
+import { calculateGlobalScore } from '@/lib/scoring';
 import type { Section } from '@/types/workspace';
 
-const FUND_NAME = 'Concurso Innovación Empresarial';
-const POSTULATION_CODE = 'PIEC1AQP-2-P-106-26';
-const PROJECT_TITLE = 'SuelaTech IA';
-const APPLICANT_NAME = 'CALZASUR S.A.C. · RUC 20609841237';
-const LEGEND_ORDER: SectionStatus[] = ['rojo', 'amarillo', 'verde'];
 const PASS_STORAGE_KEY = 'suelatech:pass:v2';
 
 function checkIsAdminUrl(): boolean {
@@ -154,25 +125,6 @@ function App() {
   );
 
   const scoreSummary = useMemo(() => calculateGlobalScore(sections), [sections]);
-
-  const statusCounts = useMemo(() => {
-    const counts: Record<SectionStatus, number> = { rojo: 0, amarillo: 0, verde: 0 };
-    for (const section of sections) counts[statusFromScore(section.score)] += 1;
-    return counts;
-  }, [sections]);
-
-  // Cobertura global de las subsecciones del formulario PIEC1AQP-2-P-106-26
-  const globalSubsectionsStats = useMemo(() => {
-    let documented = 0;
-    let total = 0;
-    for (const sec of sections) {
-      const ev = evaluateSectionLive(sec, sources);
-      documented += ev.documentedCount;
-      total += ev.totalSubsections;
-    }
-    const pct = total > 0 ? Math.round((documented / total) * 100) : 0;
-    return { documented, total, pct };
-  }, [sections, sources]);
 
   const isBudgetSanitized = useMemo(() => {
     const sec3 = sections.find((s) => s.id === 'agente-3-tecnica-presupuesto');
@@ -377,7 +329,6 @@ function App() {
               'Customer Journey completado: Licencia activa y Tablero de Postulación listo',
             );
           }}
-          onOpenPassGovernance={() => setPassGovernanceOpen(true)}
         />
       ) : (
         <>
