@@ -444,6 +444,7 @@ function App() {
       {passGovernanceOpen && (
         <PassGovernanceModal
           pass={pass}
+          sections={sections}
           globalScore={scoreSummary.score}
           onClose={() => setPassGovernanceOpen(false)}
         />

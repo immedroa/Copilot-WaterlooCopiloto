@@ -2,13 +2,19 @@ import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   Copy,
+  ExternalLink,
   FileCheck2,
   FileSpreadsheet,
   FileText,
+  Lock,
   Sparkles,
   X,
 } from 'lucide-react';
-import { computeSha256Hex, type ApplicationPass } from '@/lib/passGovernance';
+import {
+  certifyExpedienteOnChain,
+  computeSha256Hex,
+  type ApplicationPass,
+} from '@/lib/passGovernance';
 import type { Section } from '@/types/workspace';
 
 interface ExportExpedienteModalProps {
@@ -29,6 +35,29 @@ export default function ExportExpedienteModal({
   const [finalHash, setFinalHash] = useState(
     pass.finalHash ?? '0x8f2c3b4a5f019e3d7a1b2c4e6f8a9d0e1b3c5a7f2d4e6b8c0a2e4f6a8b1c3d5',
   );
+  const [sealingOnChain, setSealingOnChain] = useState(false);
+  const [sealResult, setSealResult] = useState<{
+    onChain?: boolean;
+    mode?: string;
+    txHash: string;
+    explorerUrl: string;
+    ledger?: number;
+  } | null>(null);
+
+  const handleSealOnChain = async () => {
+    setSealingOnChain(true);
+    try {
+      const res = await certifyExpedienteOnChain({
+        ruc: pass.ruc,
+        ticketId: pass.tokenId,
+        documentHash: finalHash,
+        score: Math.round(globalScore * 100),
+      });
+      setSealResult(res);
+    } finally {
+      setSealingOnChain(false);
+    }
+  };
 
   const timestamp = new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' });
 
@@ -138,6 +167,44 @@ export default function ExportExpedienteModal({
             <div className="rounded bg-ink-surface px-2.5 py-1.5 text-[11px] text-emerald-300 truncate border border-ink-border">
               {finalHash}
             </div>
+          </div>
+
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-ink-border/60">
+            <button
+              type="button"
+              onClick={handleSealOnChain}
+              disabled={sealingOnChain}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-bold text-ink-base hover:bg-cyan-400 disabled:opacity-60 transition-colors cursor-pointer"
+            >
+              <Lock className="h-3.5 w-3.5" />
+              <span>
+                {sealingOnChain
+                  ? 'Anclando hash en Stellar Testnet...'
+                  : sealResult?.onChain
+                  ? '✓ Sellado On-Chain en Stellar Testnet'
+                  : 'Sellar Hash On-Chain (Notario Stellar)'}
+              </span>
+            </button>
+            {sealResult && (
+              <div className="text-[11px] font-mono text-cyan-300 flex items-center gap-2">
+                <span>
+                  {sealResult.onChain
+                    ? `Ledger #${sealResult.ledger ?? 'Testnet'} · TX ${sealResult.txHash.slice(0, 10)}...`
+                    : `Modo Demo Local · Hash ${sealResult.txHash.slice(0, 10)}...`}
+                </span>
+                {sealResult.onChain && (
+                  <a
+                    href={sealResult.explorerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 underline hover:text-cyan-200"
+                  >
+                    <span>Stellar.Expert</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
 

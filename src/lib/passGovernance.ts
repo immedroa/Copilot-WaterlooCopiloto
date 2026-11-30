@@ -223,6 +223,78 @@ export async function fetchOnChainPass(tokenId: number = 42): Promise<OnChainPas
   }
 }
 
+export interface IntegrityVerificationResult {
+  status: 'MATCH' | 'TAMPERED' | 'NOT_ANCHORED' | 'ERROR';
+  currentHash: string;
+  anchoredRuc?: string;
+  anchoredHashPrefix?: string;
+  relayerPublicKey: string;
+  relayerExplorerUrl: string;
+  lastModifiedLedger?: number;
+  message: string;
+}
+
+/**
+ * Sello Notarial On-Chain: Consulta Stellar Horizon Testnet para verificar si el documento actual
+ * coincide con el hash SHA-256 anclado inmutablemente por Copiloto Waterloo.
+ */
+export async function verifyExpedienteIntegrityOnChain(params: {
+  ticketId?: number;
+  canonicalContent: string;
+  relayerPublicKey?: string;
+}): Promise<IntegrityVerificationResult> {
+  const ticketId = params.ticketId ?? 42;
+  const relayerKey = params.relayerPublicKey || RELAYER_PUBLIC_KEY;
+  const relayerExplorerUrl = `https://stellar.expert/explorer/testnet/account/${relayerKey}`;
+  const currentHash = await computeSha256Hex(params.canonicalContent);
+
+  try {
+    const horizon = new StellarSdk.Horizon.Server('https://horizon-testnet.stellar.org');
+    const account = await horizon.loadAccount(relayerKey);
+    const dataKey = `DSBT_${ticketId}`;
+    const encodedValue = account.data_attr?.[dataKey];
+
+    if (!encodedValue) {
+      return {
+        status: 'NOT_ANCHORED',
+        currentHash,
+        relayerPublicKey: relayerKey,
+        relayerExplorerUrl,
+        message: `No existe un registro anclado para ${dataKey} en la cuenta Relayer. Sella el expediente primero desde Exportar.`,
+      };
+    }
+
+    const decoded = atob(encodedValue);
+    const [anchoredRuc = '', anchoredHashPrefix = ''] = decoded.split(':');
+    const isMatch =
+      anchoredHashPrefix.length > 0 && currentHash.startsWith(anchoredHashPrefix);
+
+    return {
+      status: isMatch ? 'MATCH' : 'TAMPERED',
+      currentHash,
+      anchoredRuc,
+      anchoredHashPrefix,
+      relayerPublicKey: relayerKey,
+      relayerExplorerUrl,
+      lastModifiedLedger: account.last_modified_ledger,
+      message: isMatch
+        ? `ÍNTEGRO: El expediente coincide exactamente con el sello criptográfico de Copiloto Waterloo en Stellar Testnet (Ledger #${account.last_modified_ledger}).`
+        : `ALTERADO: El contenido actual no coincide con el hash anclado en Stellar Testnet. El informe fue modificado después del cierre oficial.`,
+    };
+  } catch (err: unknown) {
+    return {
+      status: 'ERROR',
+      currentHash,
+      relayerPublicKey: relayerKey,
+      relayerExplorerUrl,
+      message:
+        err instanceof Error
+          ? `Error consultando Horizon Testnet: ${err.message}`
+          : 'Error consultando Horizon Testnet',
+    };
+  }
+}
+
 /**
  * Invoca el Backend Relayer para registrar la certificación On-Chain en Soroban / Stellar Testnet
  */

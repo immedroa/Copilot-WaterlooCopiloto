@@ -15,7 +15,7 @@ En programas de financiamiento público para pymes en Perú (como **ProInnóvate
 **Copiloto Waterloo** implementa un **Dynamic Soulbound Token (dSBT)** en **Stellar Soroban** (`ApplicationPassContract`) que aplica **Slot-Locking**:
 - **1 Ticket = 1 RUC + 1 Proyecto:** Al acuñar el pase (`mint_pass`), el contrato vincula el `token_id` al `ruc_hash` y `scope_hash` de la empresa.
 - **Guardia Token-Gated (`verify_and_consume`):** Cada ciclo de análisis verifica el ámbito del documento y descuenta ciclos del límite asignado; los intentos con RUC ajeno emiten el evento `violation` y bloquean la operación.
-- **Cierre Inmutable (`complete_pass`):** Al alcanzar el puntaje mínimo y aprobar el expediente, el hash SHA-256 del documento final se ancla en Testnet y el pase muta a `COMPLETED`.
+- **Cierre Inmutable & Sello Notarial Anti-Alteración (`complete_pass` + `DSBT_<id>`):** Al finalizar el expediente, el hash SHA-256 del contenido se ancla on-chain en Stellar Testnet. Desde la pestaña **Notario / Integridad** del pase, cualquier evaluador o consultora puede auditar en vivo el documento contra Stellar: si el emprendedor altera una sola palabra después del cierre, el verificador detecta la discrepancia (`ALTERADO`).
 
 ## 3. Arquitectura
 
