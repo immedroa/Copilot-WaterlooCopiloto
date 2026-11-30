@@ -413,8 +413,10 @@ export default function PassGovernanceModal({
                     <span>
                       RPC Testnet OK · Ledger #{onChainResult.latestLedger ?? '—'} ·{' '}
                       {onChainResult.found
-                        ? 'dSBT encontrado en storage'
-                        : 'Contrato verificado (sin estado acuñado para este token_id)'}
+                        ? onChainResult.mode === 'stellar_asset_contract'
+                          ? `SAC Activo (${onChainResult.contractName})`
+                          : 'dSBT encontrado en storage'
+                        : 'Contrato verificado (sin estado acuñado)'}
                     </span>
                   ) : (
                     <span className="text-red-300">

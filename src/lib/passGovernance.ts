@@ -139,12 +139,15 @@ export interface OnChainPassQueryResult {
   found: boolean;
   latestLedger?: number;
   contractId: string;
+  contractName?: string;
+  mode?: 'custom_soroban' | 'stellar_asset_contract';
   raw?: unknown;
   error?: string;
 }
 
 /**
- * Consulta en vivo el estado del dSBT en Stellar Soroban Testnet mediante simulateTransaction (lectura gratuita sin firma).
+ * Consulta en vivo el contrato en Stellar Soroban Testnet mediante simulateTransaction (lectura gratuita sin firma).
+ * Soporta tanto el contrato custom (get_pass) como el Stellar Asset Contract (name) desplegado en Testnet.
  */
 export async function fetchOnChainPass(tokenId: number = 42): Promise<OnChainPassQueryResult> {
   try {
@@ -153,25 +156,53 @@ export async function fetchOnChainPass(tokenId: number = 42): Promise<OnChainPas
     const account = await server.getAccount(RELAYER_PUBLIC_KEY);
     const contract = new StellarSdk.Contract(SOROBAN_CONTRACT_ID);
 
-    const tx = new StellarSdk.TransactionBuilder(account, {
+    // 1. Intentar lectura de contrato custom ApplicationPassContract (get_pass)
+    try {
+      const tx = new StellarSdk.TransactionBuilder(account, {
+        fee: StellarSdk.BASE_FEE,
+        networkPassphrase: 'Test SDF Network ; September 2015',
+      })
+        .addOperation(
+          contract.call('get_pass', StellarSdk.nativeToScVal(tokenId, { type: 'u32' })),
+        )
+        .setTimeout(30)
+        .build();
+
+      const sim = await server.simulateTransaction(tx);
+      if (StellarSdk.rpc.Api.isSimulationSuccess(sim) && sim.result?.retval) {
+        const decoded = StellarSdk.scValToNative(sim.result.retval);
+        return {
+          connected: true,
+          found: decoded !== null && decoded !== undefined,
+          latestLedger: sim.latestLedger ?? ledgerInfo.sequence,
+          contractId: SOROBAN_CONTRACT_ID,
+          mode: 'custom_soroban',
+          raw: decoded,
+        };
+      }
+    } catch {
+      // Continuar con verificación SAC (SEP-41)
+    }
+
+    // 2. Verificar Stellar Asset Contract (SAC) desplegado en Testnet mediante name()
+    const sacTx = new StellarSdk.TransactionBuilder(account, {
       fee: StellarSdk.BASE_FEE,
       networkPassphrase: 'Test SDF Network ; September 2015',
     })
-      .addOperation(
-        contract.call('get_pass', StellarSdk.nativeToScVal(tokenId, { type: 'u32' })),
-      )
+      .addOperation(contract.call('name'))
       .setTimeout(30)
       .build();
 
-    const sim = await server.simulateTransaction(tx);
-    if (StellarSdk.rpc.Api.isSimulationSuccess(sim) && sim.result?.retval) {
-      const decoded = StellarSdk.scValToNative(sim.result.retval);
+    const sacSim = await server.simulateTransaction(sacTx);
+    if (StellarSdk.rpc.Api.isSimulationSuccess(sacSim) && sacSim.result?.retval) {
+      const sacName = String(StellarSdk.scValToNative(sacSim.result.retval));
       return {
         connected: true,
-        found: decoded !== null && decoded !== undefined,
-        latestLedger: sim.latestLedger ?? ledgerInfo.sequence,
+        found: true,
+        latestLedger: sacSim.latestLedger ?? ledgerInfo.sequence,
         contractId: SOROBAN_CONTRACT_ID,
-        raw: decoded,
+        contractName: sacName,
+        mode: 'stellar_asset_contract',
       };
     }
 
@@ -180,7 +211,7 @@ export async function fetchOnChainPass(tokenId: number = 42): Promise<OnChainPas
       found: false,
       latestLedger: ledgerInfo.sequence,
       contractId: SOROBAN_CONTRACT_ID,
-      error: 'get_pass simulation returned no data',
+      error: 'El contrato respondió sin datos para get_pass ni name()',
     };
   } catch (err: unknown) {
     return {
