@@ -395,12 +395,12 @@ export default function PassGovernanceModal({
               </div>
             </div>
 
-            {/* Capa de Patrocinio Fee-Payer y Wallet del Evaluador / Freighter */}
+            {/* Capa de Patrocinio Fee-Payer y Wallet Auditora / Respaldo */}
             <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/20 p-3.5 text-xs font-mono space-y-2">
               <div className="flex items-center justify-between text-cyan-300 font-semibold border-b border-cyan-500/30 pb-1.5">
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-cyan-400" />
-                  Capa de Patrocinio (Fee-Payer Relayer) &amp; Wallet Evaluador
+                  Capa de Patrocinio (Fee-Payer Relayer) &amp; Wallet Auditora
                 </span>
                 <span className="text-[10px] bg-cyan-500/20 px-1.5 py-0.5 rounded text-cyan-200">
                   Stellar Testnet
@@ -415,7 +415,7 @@ export default function PassGovernanceModal({
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]">
-                <span className="text-zinc-400">Wallet del Evaluador / Jurado:</span>
+                <span className="text-zinc-400">Wallet Auditora / Respaldo:</span>
                 <span className="text-amber-300 truncate max-w-[280px]" title={EVALUATOR_WALLET_PUBLIC_KEY}>
                   {EVALUATOR_WALLET_PUBLIC_KEY}
                 </span>
